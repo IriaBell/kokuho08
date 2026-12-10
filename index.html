@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鈴鹿市 国民健康保険料 試算</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <h1>鈴鹿市 国民健康保険料 かんたん試算（<span data-fy>令和8年度</span>）</h1>
+    <p>ご家族の年齢と所得を入れると、1年間の保険料の目安がわかります。</p>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="notice">
+      この試算は<strong>目安</strong>です。実際の保険料は市から届く納入通知書でご確認ください。
+      入力した内容はこのパソコンの中だけで計算され、どこにも送信されません。
+    </div>
+    <p class="note">
+      保険料は <strong><span data-income-year>令和7年</span>（1月〜12月）の所得</strong>をもとに計算します。
+      料率の出典：<a data-source href="#" target="_blank" rel="noopener">鈴鹿市公式ウェブサイト</a>（<span data-updated></span> 時点）
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>1. 世帯の方を入力してください</h2>
+    <p class="note">国民健康保険に入っている方を全員入力します。世帯主が国保に入っていない場合や、国保から後期高齢者医療に移った方がいる場合は、その方も入力すると軽減の判定がより正確になります。</p>
+    <div id="members"></div>
+    <div class="actions">
+      <button type="button" id="add-member">＋ 人を追加する</button>
+    </div>
+    <div id="tokutei-box" class="hidden" style="margin-top:16px">
+      <label>後期高齢者医療に移ってからの期間
+        <small>国保の方が1人だけで、後期高齢者医療に移った方と同じ世帯の場合に、平等割が軽くなります。</small>
+        <select id="tokutei-period">
+          <option value="within5">5年以内</option>
+          <option value="5to8">5年をこえて8年以内</option>
+          <option value="over8">8年をこえている</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="actions">
+      <button type="button" class="primary" id="calc">保険料を計算する</button>
+      <button type="button" id="reset">入力をすべて消す</button>
+    </div>
+    <p id="error" class="error"></p>
+  </section>
+
+  <section class="card hidden" id="result">
+    <h2>2. 試算結果</h2>
+    <div class="result-total">
+      <div>1年間の保険料（目安）</div>
+      <div class="big" id="annual"></div>
+      <div id="per-installment"></div>
+      <div id="reduction-tag" style="margin-top:6px"></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>区分</th><th>所得割</th><th>均等割</th><th>平等割</th><th>年額</th></tr>
+        </thead>
+        <tbody id="breakdown"></tbody>
+        <tfoot><tr><td>合計</td><td></td><td></td><td></td><td id="annual2"></td></tr></tfoot>
+      </table>
+    </div>
+    <p class="note">各区分の年額は100円未満を切り捨てています。所得割の計算のもとになる金額は「所得 − 基礎控除43万円」です。</p>
+    <details>
+      <summary>軽減の判定のくわしい内容</summary>
+      <div id="reduction-detail" class="note"></div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>ご注意</h2>
+    <ul class="note">
+      <li>年度の途中で加入・脱退した場合や、年度の途中で40歳・65歳・75歳になる場合は、月割りになるため金額が変わります。</li>
+      <li>次の場合は試算に反映していません：産前産後の軽減、会社の健康保険の扶養から移った方（旧被扶養者）の減免、所得の急減や災害による減免、分離課税の所得（株式・土地の売却など）。</li>
+      <li>年金の収入は、65歳以上かどうかで所得の計算が変わります（正確には<span data-income-year>令和7年</span>12月31日時点の年齢です）。</li>
+      <li>軽減（7割・5割・2割）を受けるには、所得の申告が必要です。収入がなかった方も申告してください。</li>
+    </ul>
+    <p class="note">お問い合わせ：<span data-contact></span></p>
+  </section>
+</main>
+
+<footer>
+  <a href="admin.html">料率の更新（担当者用）</a>
+</footer>
+
+<template id="member-template">
+  <div class="member">
+    <div class="member-head">
+      <h3 class="member-title">1人目</h3>
+      <button type="button" class="small danger remove">この人を削除</button>
+    </div>
+    <div class="grid">
+      <label>どんな方ですか
+        <select name="kind">
+          <option value="kokuho">国民健康保険に加入している方</option>
+          <option value="head">国保に加入していない世帯主</option>
+          <option value="tokutei">国保から後期高齢者医療に移った方（同じ世帯）</option>
+        </select>
+      </label>
+      <label>年齢（4月1日時点）
+        <select name="age"></select>
+      </label>
+      <label>給与の収入（年間）
+        <small>源泉徴収票の「支払金額」</small>
+        <span class="yen"><input type="text" inputmode="numeric" name="wage" placeholder="0"><span>円</span></span>
+      </label>
+      <label>公的年金の収入（年間）
+        <small>年金の源泉徴収票の「支払金額」。遺族年金・障害年金は含めません</small>
+        <span class="yen"><input type="text" inputmode="numeric" name="pension" placeholder="0"><span>円</span></span>
+      </label>
+      <label>その他の所得（年間）
+        <small>事業・不動産・農業などの「所得金額」（収入 − 必要経費）</small>
+        <span class="yen"><input type="text" inputmode="numeric" name="other" placeholder="0"><span>円</span></span>
+      </label>
+      <label class="check"><input type="checkbox" name="unemployed">
+        <span>会社の倒産・解雇などで離職し、市で「非自発的失業者の軽減」の届出をした（する）<br><small>給与所得を3割として計算します</small></span>
+      </label>
+    </div>
+  </div>
+</template>
+
+<script src="rates.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

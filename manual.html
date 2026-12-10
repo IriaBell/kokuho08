@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>更新マニュアル（担当者用）</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  ol.big > li { margin-bottom: 10px; }
+  kbd, .btn { display: inline-block; border: 1px solid #9aa5b1; border-radius: 4px; padding: 0 6px; background: #fff; font-family: inherit; font-weight: bold; }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <h1>国民健康保険料 試算ページ 更新マニュアル</h1>
+    <p>年に1回（4月ごろ）、料率を新しい年度のものに変える作業の手順です。所要時間は15分ほどです。</p>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>用意するもの</h2>
+    <ul>
+      <li>インターネットにつながるパソコン（ブラウザは Chrome か Edge がおすすめ）</li>
+      <li>このサイトを管理している GitHub（ギットハブ）のアカウントとパスワード</li>
+      <li>鈴鹿市公式ウェブサイトの「<a href="https://www.city.suzuka.lg.jp/kurashi/nenkin/1002121/1002147/1002148.html" target="_blank" rel="noopener">料率と保険料の計算方法</a>」のページ</li>
+    </ul>
+    <div class="notice">GitHub のアカウントがわからない場合は、前の担当者に確認してください。アカウントには、このサイトを編集できる権限が必要です。</div>
+  </section>
+
+  <section class="card">
+    <h2>手順1　新しい料率を入力する</h2>
+    <ol class="big">
+      <li>公開中の試算ページを開き、いちばん下の <span class="btn">料率の更新（担当者用）</span> をクリックします。</li>
+      <li>別のタブで、鈴鹿市公式ウェブサイトの「料率と保険料の計算方法」を開きます。</li>
+      <li>市のページの表を見ながら、次の数字を書き換えます。書き換えた欄は<strong>黄色</strong>になります。
+        <ul>
+          <li>年度・所得の年・発表日（例：令和9年度／令和8年／2027-04-01）</li>
+          <li>医療分・高齢分・介護分・子ども分のそれぞれ「所得割率」「均等割額」「平等割額」「賦課限度額」</li>
+          <li>子ども分の「18歳以上均等割」</li>
+        </ul>
+      </li>
+      <li>「軽減の基準」は、市の「保険料の軽減と減免」のページで確認し、変わっていれば書き換えます。</li>
+    </ol>
+    <p class="note">数字はカンマ（,）があってもなくても大丈夫です。所得割率は「8.37」のように％の数字だけを入れます。</p>
+  </section>
+
+  <section class="card">
+    <h2>手順2　計算が合っているか確かめる</h2>
+    <ol class="big">
+      <li><span class="btn">試算ページで確認する</span> を押すと、新しい料率で計算する試算ページが開きます（まだ公開されていません）。</li>
+      <li>市のページの「計算例」に出てくる家族を入力して <span class="btn">保険料を計算する</span> を押します。
+        <br><span class="note">例（令和8年度）：45歳・営業所得300万円の方（その他の所得に 3,000,000）、38歳・給与所得50万円の方（給与の収入に 1,150,000）、10歳の子、5歳の子 → 年額 578,000円</span>
+      </li>
+      <li>年額と各区分の金額が、市の計算例と同じになれば OK です。違う場合は手順1の入力を見直してください。</li>
+    </ol>
+    <p class="note">「給与所得」が書かれている場合、給与の収入欄には「給与所得 ＋ 65万円」（給与所得が125万円以下のとき）を入れると同じになります。</p>
+  </section>
+
+  <section class="card" id="upload">
+    <h2>手順3　設定ファイルを保存して、GitHubにアップロードする</h2>
+    <ol class="big">
+      <li>料率の更新ページで <span class="btn">設定ファイルを保存する</span> を押します。パソコンの「ダウンロード」フォルダに <strong>rates.js</strong> が保存されます。
+        <br><span class="note">「rates (1).js」のような名前になっていたら、右クリック →「名前の変更」で <strong>rates.js</strong> にします。</span></li>
+      <li>ブラウザで GitHub のこのサイトのページ（リポジトリ）を開き、ログインします。<br>
+        <span class="note">アドレス：<strong>https://github.com/IriaBell/my-first-app</strong>（変更した場合は書き換えてください）</span></li>
+      <li>ファイル一覧の上にある <span class="btn">Add file</span> → <span class="btn">Upload files</span> をクリックします。</li>
+      <li>ダウンロードフォルダの <strong>rates.js</strong> を、画面の点線の枠の中にドラッグ（マウスでつかんで移動）します。</li>
+      <li>画面の下の欄に「令和○年度の料率に更新」と書き、緑色の <span class="btn">Commit changes</span> ボタンを押します。</li>
+      <li>2〜5分ほど待ってから公開ページを開き、ページの上の年度が新しくなっていれば完了です。<br>
+        <span class="note">古いままのときは、キーボードの <kbd>Ctrl</kbd> ＋ <kbd>F5</kbd> を押して再読み込みしてください。</span></li>
+    </ol>
+    <div class="notice">同じ名前のファイル（rates.js）は上書きされます。アップロードするのは <strong>rates.js の1つだけ</strong> です。ほかのファイルは触らないでください。</div>
+  </section>
+
+  <section class="card">
+    <h2>困ったときは</h2>
+    <ul>
+      <li><strong>間違えてアップロードした</strong>：もう一度、正しい数字で手順1〜3をやり直せば上書きされます。</li>
+      <li><strong>年度ごとの記録</strong>：GitHub はアップロードの履歴をすべて残しています。過去の料率に戻すこともできます。</li>
+      <li><strong>市の計算方法そのものが変わった</strong>（新しい区分ができた、軽減のしくみが変わったなど）：このページだけでは対応できません。プログラムの修正が必要です。</li>
+    </ul>
+  </section>
+</main>
+
+<footer><a href="admin.html">料率の更新ページへ</a>　｜　<a href="index.html">試算ページへ</a></footer>
+</body>
+</html>
