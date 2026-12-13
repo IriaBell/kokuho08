@@ -4,38 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>鈴鹿市 国民健康保険料 試算</title>
-<link rel="stylesheet" href="style.css">
+<meta name="description" content="鈴鹿市の国民健康保険料の年額の目安を、ご家族の年齢と所得から計算します。">
+<meta name="theme-color" content="#23395B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=BIZ+UDPMincho:wght@400;700&display=swap">
+<link rel="stylesheet" href="index.css">
 </head>
 <body>
-<header class="site">
-  <div class="inner">
-    <h1>鈴鹿市 国民健康保険料 かんたん試算（<span data-fy>令和8年度</span>）</h1>
-    <p>ご家族の年齢と所得を入れると、1年間の保険料の目安がわかります。</p>
+<a class="skip" href="#household">入力欄へ移動</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="issuer">鈴鹿市<span class="fy" data-fy>令和8年度</span></p>
+    <h1>国民健康保険料の試算</h1>
+    <p class="lede">ご家族の年齢と所得を入れると、1年間の保険料の目安がわかります。</p>
+    <p class="assure">
+      この試算は目安です。実際の保険料は、市から届く納入通知書でご確認ください。
+      入力した内容はお使いの端末の中だけで計算され、どこにも送信されません。
+    </p>
+    <p class="basis">
+      <span data-income-year>令和7年</span>（1月〜12月）の所得をもとに計算します。
+      料率は<a data-source href="#" target="_blank" rel="noopener">鈴鹿市公式ウェブサイト</a>（<span data-updated></span> 時点）によります。
+    </p>
   </div>
 </header>
 
-<main>
-  <section class="card">
-    <div class="notice">
-      この試算は<strong>目安</strong>です。実際の保険料は市から届く納入通知書でご確認ください。
-      入力した内容はこのパソコンの中だけで計算され、どこにも送信されません。
-    </div>
-    <p class="note">
-      保険料は <strong><span data-income-year>令和7年</span>（1月〜12月）の所得</strong>をもとに計算します。
-      料率の出典：<a data-source href="#" target="_blank" rel="noopener">鈴鹿市公式ウェブサイト</a>（<span data-updated></span> 時点）
-    </p>
-  </section>
+<main class="wrap">
+  <section class="step" id="household" aria-labelledby="h-household">
+    <h2 id="h-household"><span class="step-no" aria-hidden="true">1</span>世帯の方を入力する</h2>
+    <p class="hint">国民健康保険に入っている方を全員入力します（10人まで）。世帯主が国保に入っていない場合や、国保から後期高齢者医療に移った方がいる場合は、その方も入力すると軽減の判定がより正確になります。</p>
 
-  <section class="card">
-    <h2>1. 世帯の方を入力してください</h2>
-    <p class="note">国民健康保険に入っている方を全員入力します。世帯主が国保に入っていない場合や、国保から後期高齢者医療に移った方がいる場合は、その方も入力すると軽減の判定がより正確になります。</p>
     <div id="members"></div>
-    <div class="actions">
-      <button type="button" id="add-member">＋ 人を追加する</button>
-    </div>
-    <div id="tokutei-box" class="hidden" style="margin-top:16px">
+
+    <button type="button" class="add" id="add-member"><span aria-hidden="true">＋</span> 人を追加する</button>
+
+    <div id="tokutei-box" class="hidden tokutei">
       <label>後期高齢者医療に移ってからの期間
-        <small>国保の方が1人だけで、後期高齢者医療に移った方と同じ世帯の場合に、平等割が軽くなります。</small>
+        <small>国保の方が1人だけで、後期高齢者医療に移った方と同じ世帯の場合は、平等割が軽くなります。</small>
         <select id="tokutei-period">
           <option value="within5">5年以内</option>
           <option value="5to8">5年をこえて8年以内</option>
@@ -43,90 +49,158 @@
         </select>
       </label>
     </div>
+
+    <div class="actionbar">
+      <div class="actionbar-inner">
+        <button type="button" class="primary" id="calc">保険料を計算する</button>
+        <button type="button" class="ghost" id="reset">入力をすべて消す</button>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+    </div>
   </section>
 
-  <section class="card">
-    <div class="actions">
-      <button type="button" class="primary" id="calc">保険料を計算する</button>
-      <button type="button" id="reset">入力をすべて消す</button>
-    </div>
-    <p id="error" class="error"></p>
-  </section>
+  <section class="step hidden" id="result" aria-labelledby="h-result" tabindex="-1">
+    <h2 id="h-result"><span class="step-no" aria-hidden="true">2</span>試算結果</h2>
 
-  <section class="card hidden" id="result">
-    <h2>2. 試算結果</h2>
-    <div class="result-total">
-      <div>1年間の保険料（目安）</div>
-      <div class="big" id="annual"></div>
-      <div id="per-installment"></div>
-      <div id="reduction-tag" style="margin-top:6px"></div>
-    </div>
-    <div class="table-wrap">
-      <table>
+    <article class="slip">
+      <header class="slip-head">
+        <div>
+          <p class="slip-title"><span data-fy>令和8年度</span> 国民健康保険料（年額の目安）</p>
+          <p class="amount" id="annual"></p>
+          <p class="monthly" id="per-installment"></p>
+        </div>
+        <div id="reduction-tag" class="reduction"></div>
+      </header>
+
+      <div class="installments" id="installments" aria-label="納期ごとの金額"></div>
+      <p class="slip-note" id="installment-note"></p>
+
+      <table class="breakdown">
+        <caption>区分ごとの内訳</caption>
         <thead>
-          <tr><th>区分</th><th>所得割</th><th>均等割</th><th>平等割</th><th>年額</th></tr>
+          <tr><th scope="col">区分</th><th scope="col">所得割</th><th scope="col">均等割</th><th scope="col">平等割</th><th scope="col">年額</th></tr>
         </thead>
         <tbody id="breakdown"></tbody>
-        <tfoot><tr><td>合計</td><td></td><td></td><td></td><td id="annual2"></td></tr></tfoot>
+        <tfoot><tr><th scope="row">合計</th><td colspan="3"></td><td id="annual2"></td></tr></tfoot>
       </table>
+    </article>
+
+    <p class="hint">各区分の年額は100円未満を切り捨てています。所得割の計算のもとになる金額は「所得 − 基礎控除43万円」です。</p>
+    <div class="periods">
+      <h3>加入している月と、かかる区分</h3>
+      <ol id="periods"></ol>
     </div>
-    <p class="note">各区分の年額は100円未満を切り捨てています。所得割の計算のもとになる金額は「所得 − 基礎控除43万円」です。</p>
-    <details>
-      <summary>軽減の判定のくわしい内容</summary>
-      <div id="reduction-detail" class="note"></div>
+
+    <details class="detail">
+      <summary>月ごとの保険料</summary>
+      <div class="months" id="months"></div>
+      <p class="hint">その月の加入状況で1年間加入したとした保険料の12分の1です。合計を区分ごとに100円未満切り捨てにしたものが年額です。</p>
     </details>
+    <details class="detail">
+      <summary>軽減の判定のくわしい内容</summary>
+      <div id="reduction-detail"></div>
+    </details>
+
+    <div class="result-actions">
+      <button type="button" class="secondary" id="print">結果を印刷する</button>
+    </div>
   </section>
 
-  <section class="card">
-    <h2>ご注意</h2>
-    <ul class="note">
-      <li>年度の途中で加入・脱退した場合や、年度の途中で40歳・65歳・75歳になる場合は、月割りになるため金額が変わります。</li>
-      <li>次の場合は試算に反映していません：産前産後の軽減、会社の健康保険の扶養から移った方（旧被扶養者）の減免、所得の急減や災害による減免、分離課税の所得（株式・土地の売却など）。</li>
-      <li>年金の収入は、65歳以上かどうかで所得の計算が変わります（正確には<span data-income-year>令和7年</span>12月31日時点の年齢です）。</li>
+  <section class="caveats" aria-labelledby="h-caveats">
+    <h2 id="h-caveats">ご注意</h2>
+    <ul>
+      <li>年度の途中の加入・脱退や、40歳・65歳・75歳になる月は月割りで計算します。賦課限度額（上限額）も月割りになります。年度の途中で加入した場合、実際の納期の回数や1回あたりの金額は、市から届く納入通知書で変わります。</li>
+      <li>軽減（7割・5割・2割）は、年度の初め（年度の途中から加入した世帯は加入した月）の世帯で判定しています。</li>
+      <li>次の場合は試算に反映していません：会社の健康保険の扶養から移った方（旧被扶養者）の減免、所得の急減や災害による減免、分離課税の所得（株式・土地の売却など）。</li>
+      <li>年金の収入は、<span data-income-year>令和7年</span>12月31日時点で65歳以上かどうかで所得の計算が変わります。生年月日から自動で判定します。</li>
       <li>軽減（7割・5割・2割）を受けるには、所得の申告が必要です。収入がなかった方も申告してください。</li>
     </ul>
-    <p class="note">お問い合わせ：<span data-contact></span></p>
+    <p class="contact">お問い合わせ<br><span data-contact></span></p>
   </section>
 </main>
 
-<footer>
+<footer class="colophon">
   <a href="admin.html">料率の更新（担当者用）</a>
 </footer>
 
 <template id="member-template">
-  <div class="member">
-    <div class="member-head">
-      <h3 class="member-title">1人目</h3>
-      <button type="button" class="small danger remove">この人を削除</button>
-    </div>
+  <fieldset class="member">
+    <legend class="member-head">
+      <span class="member-title">1人目</span>
+    </legend>
+    <button type="button" class="remove">この人を削除</button>
     <div class="grid">
-      <label>どんな方ですか
+      <label class="span2">どんな方ですか
         <select name="kind">
           <option value="kokuho">国民健康保険に加入している方</option>
           <option value="head">国保に加入していない世帯主</option>
           <option value="tokutei">国保から後期高齢者医療に移った方（同じ世帯）</option>
         </select>
       </label>
-      <label>年齢（4月1日時点）
-        <select name="age"></select>
-      </label>
+
+      <div class="span2 birth" role="group">
+        <span class="field-label">生年月日</span>
+        <div class="birth-row">
+          <select name="era" aria-label="元号">
+            <option value="">元号</option>
+            <option value="S">昭和</option>
+            <option value="H">平成</option>
+            <option value="R">令和</option>
+            <option value="T">大正</option>
+            <option value="AD">西暦</option>
+          </select>
+          <span class="unit"><input type="text" inputmode="numeric" name="by" maxlength="4" aria-label="年" autocomplete="off"><span>年</span></span>
+          <span class="unit"><select name="bm" aria-label="月"></select><span>月</span></span>
+          <span class="unit"><select name="bd" aria-label="日"></select><span>日</span></span>
+        </div>
+        <small class="age-out" aria-live="polite"></small>
+      </div>
+
       <label>給与の収入（年間）
         <small>源泉徴収票の「支払金額」</small>
-        <span class="yen"><input type="text" inputmode="numeric" name="wage" placeholder="0"><span>円</span></span>
+        <span class="yen"><input type="text" inputmode="numeric" name="wage" placeholder="0" autocomplete="off"><span>円</span></span>
       </label>
       <label>公的年金の収入（年間）
         <small>年金の源泉徴収票の「支払金額」。遺族年金・障害年金は含めません</small>
-        <span class="yen"><input type="text" inputmode="numeric" name="pension" placeholder="0"><span>円</span></span>
+        <span class="yen"><input type="text" inputmode="numeric" name="pension" placeholder="0" autocomplete="off"><span>円</span></span>
       </label>
-      <label>その他の所得（年間）
-        <small>事業・不動産・農業などの「所得金額」（収入 − 必要経費）</small>
-        <span class="yen"><input type="text" inputmode="numeric" name="other" placeholder="0"><span>円</span></span>
+      <label class="span2">その他の所得（年間）
+        <small>事業・不動産・農業などの「所得金額」（収入から必要経費を引いた金額）</small>
+        <span class="yen"><input type="text" inputmode="numeric" name="other" placeholder="0" autocomplete="off"><span>円</span></span>
       </label>
-      <label class="check"><input type="checkbox" name="unemployed">
-        <span>会社の倒産・解雇などで離職し、市で「非自発的失業者の軽減」の届出をした（する）<br><small>給与所得を3割として計算します</small></span>
-      </label>
+
+      <details class="extras span2">
+        <summary>当てはまる方だけ：年度途中の加入・脱退、離職、出産<span class="extras-count"></span></summary>
+        <div class="extras-body">
+          <div class="opt only-kokuho">
+            <label class="check"><input type="checkbox" name="join">
+              <span>年度の途中で国保に加入する（した）<small>会社をやめた日の翌日などが加入日です。加入した月の分からかかります。</small></span>
+            </label>
+            <label class="sub-field">加入した月<select name="joinMonth"></select></label>
+          </div>
+          <div class="opt only-kokuho">
+            <label class="check"><input type="checkbox" name="leave">
+              <span>年度の途中で国保をぬける<small>会社の健康保険に入る日などがある月です。その月の分からかかりません。</small></span>
+            </label>
+            <label class="sub-field">ぬける月<select name="leaveMonth"></select></label>
+          </div>
+          <div class="opt">
+            <label class="check"><input type="checkbox" name="unemployed">
+              <span>会社の倒産・解雇などで離職し、市で「非自発的失業者の軽減」の届出をした（する）<small>離職したときに65歳未満で、雇用保険の受給資格者証の離職理由が対象の方です。給与所得を3割として計算します。</small></span>
+            </label>
+            <label class="sub-field">離職日の翌日がある月<select name="unempFrom"></select></label>
+          </div>
+          <div class="opt only-kokuho">
+            <label class="check"><input type="checkbox" name="perinatal">
+              <span>出産の予定がある（出産した）<small>出産月の前月から4か月間（双子以上は3か月前から6か月間）、この方の所得割と均等割がかかりません。妊娠85日以上の出産が対象です。</small></span>
+            </label>
+            <label class="sub-field">出産（予定）月<select name="periMonth"></select></label>
+            <label class="check sub-field"><input type="checkbox" name="multiple"><span>双子以上（多胎）</span></label>
+          </div>
+        </div>
+      </details>
     </div>
-  </div>
+  </fieldset>
 </template>
 
 <script src="rates.js"></script>
