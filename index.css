@@ -3,21 +3,21 @@
    担当者用ページ（admin.html / manual.html）は style.css を使います。
    ===================================================================== */
 :root {
-  --paper: #F5F7FC;      /* 地：ほんのり青い白 */
+  --paper: #FFFFFF;      /* 地：白 */
   --sheet: #FFFFFF;      /* 用紙 */
-  --ai: #2F5BEA;         /* コバルトブルー（伊勢型紙の藍を明るく） */
-  --ai-deep: #1E3FB8;
-  --ai-soft: #E8EEFF;
-  --sun: #FFD23F;        /* ひまわりの黄：目印 */
-  --sun-soft: #FFF4C7;
-  --sumi: #1D2340;       /* 本文 */
-  --nezumi: #59627F;     /* 補足 */
-  --rule: #D5DBEE;       /* 罫線 */
-  --shu: #D6363C;        /* 朱赤：判子とエラーだけ */
-  --focus: #1D2340;
+  --ai: #007A78;         /* 青緑：操作するところ */
+  --ai-deep: #00504F;
+  --ai-soft: #DDF3F1;
+  --sun: #FFE03A;        /* 黄：目印と版ずれ */
+  --sun-soft: #FFF6BF;
+  --sumi: #1F1A2E;       /* 本文：墨 */
+  --nezumi: #5A5568;     /* 補足 */
+  --rule: #CFC9D9;       /* 罫線 */
+  --shu: #C8124F;        /* 紅：判子とエラーだけ */
+  --focus: #1F1A2E;
 
   --sans: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
-  --round: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "BIZ UDPGothic", sans-serif;
+  --round: "Dela Gothic One", "BIZ UDPGothic", sans-serif;
   --serif: var(--round);
 
   --measure: 720px;
@@ -472,157 +472,177 @@ button.secondary:hover { background: var(--ai-soft); }
 }
 
 /* =====================================================================
-   ポップな仕上げ（丸ゴシック・水玉・黄色の目印・押せる形のボタン）
+   ポップな仕上げ：リソグラフで刷った町のチラシ
+   蛍光ピンクの地・墨の線・黄色の版ずれ。見出しと金額は Dela Gothic One。
    ===================================================================== */
-/* 見出し：コバルトの面に白い水玉、下の縁は伊勢湾の波（青海波）のかたち */
+:root {
+  --momo: #FF4F9A;       /* 蛍光ピンク：見出しの地と版ずれ */
+  --momo-soft: #FFE6F1;
+  --line: #1F1A2E;       /* 墨の線 */
+  --pop: "Dela Gothic One", "BIZ UDPGothic", sans-serif;
+}
+
+/* 見出し：ピンクの地に鮫小紋（伊勢型紙）の細かい模様 */
 .masthead {
   position: relative;
+  margin-bottom: 0;
+  padding: 30px 0 34px;
   border: 0;
-  margin-bottom: 18px;
-  padding: 30px 0 40px;
-  background-color: var(--ai);
-  background-image: radial-gradient(circle, rgba(255,255,255,.16) 1.6px, transparent 2px);
-  background-size: 14px 14px;
-  color: #fff;
+  border-bottom: 3px solid var(--line);
+  background-color: var(--momo);
+  background-image: radial-gradient(circle at 50% 100%, transparent 4.5px, rgba(31,26,46,.13) 5px 6px, transparent 6.5px);
+  background-size: 13px 7px;
+  color: var(--sumi);
 }
-.masthead::after {
-  content: "";
-  position: absolute; left: 0; right: 0; bottom: -16px;
-  height: 16px;
-  background: radial-gradient(circle at 16px 0, var(--ai) 15.5px, transparent 16px) repeat-x;
-  background-size: 32px 16px;
-}
-.issuer { font-family: var(--round); font-weight: 800; letter-spacing: .06em; color: #fff; }
+.issuer { font-weight: 700; letter-spacing: .06em; color: var(--sumi); justify-content: flex-start; }
 .issuer .fy {
-  font-family: var(--round); font-weight: 800;
-  padding: 3px 14px;
+  padding: 2px 12px;
   border-radius: 999px;
-  background: var(--sun); color: var(--sumi);
-  font-size: .85rem;
-  box-shadow: 0 3px 0 var(--ai-deep);
+  background: var(--line); color: var(--sun);
+  font-size: .85rem; font-weight: 700;
 }
 .masthead h1 {
-  font-family: var(--round);
-  font-weight: 800;
-  letter-spacing: .01em;
-  color: #fff;
-  text-shadow: 3px 3px 0 var(--ai-deep);
+  margin: 10px 0 14px;
+  font-family: var(--pop);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 7vw, 3.2rem);
+  line-height: 1.2;
+  letter-spacing: .02em;
+  color: var(--sumi);
+  text-shadow: .07em .07em 0 var(--sun);
 }
-.masthead h1 span.mark {
-  background: linear-gradient(transparent 82%, var(--sun) 82%);
-  -webkit-box-decoration-break: clone; box-decoration-break: clone;
-  padding: 0 .04em;
-}
-.lede { font-weight: 700; color: #fff; }
+.lede { font-weight: 700; color: var(--sumi); }
 .assure {
   position: relative;
-  padding: 12px 16px 12px 48px;
+  padding: 12px 16px 12px 46px;
   background: var(--sheet);
   color: var(--sumi);
-  border: 0;
-  border-radius: 16px;
-  box-shadow: 0 5px 0 var(--ai-deep);
+  border: 2px solid var(--line);
+  border-radius: 14px;
 }
 .assure::before {
   content: "i";
-  position: absolute; left: 14px; top: 13px;
+  position: absolute; left: 13px; top: 14px;
   width: 22px; height: 22px; border-radius: 50%;
   display: grid; place-items: center;
-  background: var(--ai); color: #fff;
-  font: 800 .8rem/1 var(--round);
+  background: var(--line); color: var(--sun);
+  font: 700 .8rem/1 var(--sans);
 }
-.basis { margin-top: 14px; color: #DCE4FF; }
-.basis a { color: #fff; }
-.masthead :focus-visible { outline-color: #fff; }
+.basis { margin-top: 14px; color: var(--sumi); }
+.basis a { color: var(--sumi); text-decoration-thickness: 2px; }
+.masthead :focus-visible { outline-color: var(--line); box-shadow: 0 0 0 7px var(--sun); }
 
-/* 手順の見出し */
-.step h2, .caveats h2, .periods h3 { font-family: var(--round); font-weight: 800; }
+main.wrap { padding-top: 40px; }
+
+/* 手順の見出し（1 → 2 の順番があるので番号を付ける） */
+.step h2, .caveats h2, .periods h3 { font-family: var(--pop); font-weight: 400; letter-spacing: .02em; }
 .step-no {
-  width: 40px; height: 40px;
+  width: 42px; height: 42px;
+  border: 2px solid var(--line);
   background: var(--sun); color: var(--sumi);
-  font-family: var(--round); font-weight: 800; font-size: 1.15rem;
-  box-shadow: 0 3px 0 #E3B400;
+  font-family: var(--pop); font-weight: 400; font-size: 1.15rem;
 }
 
-/* 記入欄 */
+/* 記入欄：ふだんは墨の線だけ。入力中の人だけピンクの影が出る */
 .member {
-  border: 2px solid var(--rule);
-  border-radius: 18px;
-  padding: 20px 22px 22px;
-  box-shadow: 0 5px 0 var(--rule);
-  transition: border-color .15s, box-shadow .15s;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 22px 22px 22px;
+  box-shadow: none;
+  transition: box-shadow .15s, transform .15s;
 }
-.member:focus-within { border-color: var(--ai); box-shadow: 0 5px 0 var(--ai-soft); }
+.member:focus-within { box-shadow: 6px 6px 0 var(--momo); transform: translate(-2px, -2px); }
 .member-head {
   margin-left: -6px;
-  padding: 3px 14px;
+  padding: 2px 14px;
+  border: 2px solid var(--line);
   border-radius: 999px;
-  background: var(--ai); color: #fff;
-  font-family: var(--round); font-weight: 800;
+  background: var(--momo); color: var(--sumi);
+  font-family: var(--pop); font-weight: 400;
 }
-.remove { border-width: 2px; font-weight: 700; top: -16px; }
-select, input[type=text] {
-  border: 2px solid #C3CCE8;
-  border-radius: 12px;
-}
+.remove { border: 2px solid var(--line); color: var(--sumi); font-weight: 700; top: -16px; }
+.remove:hover { background: var(--momo-soft); border-color: var(--shu); color: var(--shu); }
+select, input[type=text] { border: 2px solid #8E879C; border-radius: 10px; }
 select:hover, input[type=text]:hover, select:focus, input[type=text]:focus { border-color: var(--ai); }
-.check { border-radius: 12px; }
-.age-out { font-family: var(--round); }
-.extras { border-top: 2px dotted var(--rule); }
-.extras > summary { font-family: var(--round); font-weight: 800; }
+.check { background: var(--momo-soft); border-radius: 10px; }
+.extras { border-top: 2px dotted #CFC9D9; }
+.extras > summary { color: var(--ai-deep); }
 .add {
-  border: 2px dashed var(--ai);
-  border-radius: 16px;
-  font-family: var(--round); font-weight: 800;
+  border: 2px dashed var(--line);
+  border-radius: 14px;
   background: var(--sheet);
+  color: var(--sumi);
 }
-.tokutei { border-radius: 16px; }
+.add:hover { background: var(--sun-soft); }
+.tokutei { border: 2px solid var(--line); border-radius: 14px; background: var(--ai-soft); }
 
-/* ボタン：下に影を付けて、押せる形に */
+/* ボタン：墨の影の上に置いた札。押すと沈む */
 button.primary {
+  border: 2px solid var(--line);
   border-radius: 999px;
-  padding: 15px 40px;
-  font-family: var(--round); font-weight: 800; font-size: 1.2rem;
-  box-shadow: 0 5px 0 var(--ai-deep);
+  padding: 14px 40px;
+  font-size: 1.2rem;
+  background: var(--ai); color: #fff;
+  box-shadow: 4px 4px 0 var(--line);
   transition: transform .08s, box-shadow .08s;
 }
-button.primary:hover { background: #2650DA; }
-button.primary:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ai-deep); }
+button.primary:hover { background: var(--ai-deep); }
+button.primary:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--line); }
+button.ghost { color: var(--sumi); }
 button.secondary {
-  border-width: 2px;
+  border: 2px solid var(--line);
   border-radius: 999px;
-  font-family: var(--round); font-weight: 800;
-  box-shadow: 0 4px 0 var(--ai-soft);
+  background: var(--sun); color: var(--sumi);
+  box-shadow: 3px 3px 0 var(--line);
 }
-button.secondary:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ai-soft); }
-.actionbar { background: rgba(245, 247, 252, .94); }
+button.secondary:hover { background: #FFD60A; }
+button.secondary:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--line); }
+.actionbar { background: rgba(255, 255, 255, .95); }
 
-/* 試算結果 */
+/* 試算結果：金額をピンクの版ずれで刷る */
 .slip {
-  border: 2px solid var(--rule);
-  border-top: 8px solid var(--ai);
-  border-radius: 22px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
   overflow: hidden;
-  box-shadow: 0 6px 0 var(--rule);
+  box-shadow: none;
 }
-.slip-title { font-family: var(--round); font-weight: 800; }
-.amount { font-family: var(--round); font-weight: 800; color: var(--sumi); letter-spacing: 0; text-shadow: 4px 4px 0 var(--sun); }
-.installments { background: var(--paper); }
-.inst span { font-family: var(--round); font-weight: 800; }
-.inst b { font-family: var(--round); font-weight: 700; }
-.months-tag { background: var(--sun-soft); color: #6B5200; }
-.stamp { font-family: var(--round); font-weight: 800; }
-.breakdown caption { font-family: var(--round); font-weight: 800; }
+.slip-head { background: var(--sun-soft); border-bottom: 2px solid var(--line); }
+.slip-title { color: var(--sumi); }
+.amount {
+  font-family: var(--pop);
+  font-weight: 400;
+  color: var(--sumi);
+  letter-spacing: .01em;
+  text-shadow: .06em .06em 0 var(--momo);
+}
+.installments { background: var(--sheet); border-top: 0; border-bottom: 2px solid var(--line); }
+.inst b { color: var(--nezumi); }
+.breakdown caption { color: var(--sumi); }
+.breakdown th, .breakdown td { border-bottom-color: #EEEAF2; }
+.breakdown tfoot th, .breakdown tfoot td { border-top: 2px solid var(--line); }
+.stamp { font-family: var(--pop); font-weight: 400; }
+.months-tag { background: var(--sun-soft); color: #5C4700; }
+.periods ol { border-top: 2px solid var(--line); }
 .periods li b {
   justify-self: start; align-self: start;
   padding: 0 10px; border-radius: 999px;
-  background: var(--ai-soft);
-  font-family: var(--round); font-weight: 800; font-size: .85rem;
+  background: var(--ai-soft); color: var(--ai-deep);
+  font-size: .85rem;
 }
-.months { border-radius: 14px; }
-.mon span { font-family: var(--round); font-weight: 800; }
-.detail summary { font-family: var(--round); font-weight: 800; }
-.contact { border: 2px solid var(--rule); border-radius: 16px; box-shadow: 0 4px 0 var(--rule); }
+.months { border: 2px solid var(--line); background: var(--line); gap: 1px; border-radius: 12px; }
+.detail summary { color: var(--ai-deep); }
+.contact { border: 2px solid var(--line); border-radius: 14px; background: var(--momo-soft); }
+.colophon { border-top: 3px solid var(--line); background: var(--momo); }
+.colophon a { color: var(--sumi); }
+
+@media (max-width: 640px) {
+  .actionbar { border-top: 2px solid var(--line); }
+  .member:focus-within { box-shadow: 4px 4px 0 var(--momo); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .member, button.primary, button.secondary { transition: none; }
+  .member:focus-within { transform: none; }
+}
 
 /* ---------- 印刷 ---------- */
 @media print {
@@ -631,6 +651,9 @@ button.secondary:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--
   .skip, .remove, .add, .actionbar, .result-actions, .colophon, .hint, #household > h2 + .hint { display: none !important; }
   .masthead { border: 0; padding: 0 0 8px; margin: 0; background: none; box-shadow: none; color: var(--sumi); }
   .masthead::after { display: none; }
+  .masthead h1, .amount { text-shadow: none; }
+  .masthead, .colophon { background: none; }
+  .member:focus-within { box-shadow: none; transform: none; }
   .issuer, .masthead h1, .lede { color: var(--sumi); text-shadow: none; }
   .basis { color: var(--nezumi); }
   .basis a { color: var(--ai); }
