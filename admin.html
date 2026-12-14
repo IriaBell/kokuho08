@@ -13,6 +13,8 @@
   .step { display: flex; gap: 14px; align-items: flex-start; }
   .step .num { flex: 0 0 36px; height: 36px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: bold; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
   .step > div { flex: 1; }
+  .gate { max-width: 520px; margin: 32px auto; }
+  .gate input { font: inherit; padding: 10px 12px; border: 1px solid #8f979f; border-radius: 6px; flex: 1; min-width: 12em; }
 </style>
 </head>
 <body>
@@ -23,7 +25,20 @@
   </div>
 </header>
 
-<main>
+<section class="card gate" id="gate">
+  <h2>パスワードを入力してください</h2>
+  <p>このページは料率を更新する担当者用です。</p>
+  <form id="gate-form" autocomplete="off">
+    <label for="gate-pw">パスワード</label>
+    <div class="actions">
+      <input type="password" id="gate-pw" autocomplete="current-password" required>
+      <button type="submit" class="primary">開く</button>
+    </div>
+    <p id="gate-msg" class="error" role="alert"></p>
+  </form>
+</section>
+
+<main id="admin-main" hidden>
   <section class="card">
     <h2>はじめての方へ</h2>
     <p>作業は <strong>3つの手順</strong> だけです。プログラムの知識はいりません。くわしい手順は <a href="manual.html" target="_blank">更新マニュアル</a> を見てください。</p>
@@ -65,5 +80,34 @@
 
 <script src="rates.js"></script>
 <script src="admin.js"></script>
+<script>
+// パスワードの確認。パスワードそのものは書かず、SHA-256 の値だけを置いている。
+// 注意：公開サイトの中で確かめるだけの簡易な鍵です（rates.js などのファイル自体は誰でも見られます）。
+(function () {
+  var HASH = "b7fb7e39b4e5ad8d01b102a301a612ad88e3038627c25a1a663ee6387f10c148";
+  var KEY = "kokuho-admin-ok";
+  var gate = document.getElementById("gate");
+  var main = document.getElementById("admin-main");
+  var msg = document.getElementById("gate-msg");
+  function open() { gate.hidden = true; main.hidden = false; }
+  try { if (sessionStorage.getItem(KEY) === HASH) { open(); return; } } catch (e) {}
+  document.getElementById("gate-pw").focus();
+  document.getElementById("gate-form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!window.crypto || !crypto.subtle) { msg.textContent = "このブラウザではパスワードを確かめられません。新しいブラウザで https:// のページを開いてください。"; return; }
+    var pw = document.getElementById("gate-pw").value;
+    crypto.subtle.digest("SHA-256", new TextEncoder().encode(pw)).then(function (buf) {
+      var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+      if (hex === HASH) {
+        try { sessionStorage.setItem(KEY, HASH); } catch (e) {}
+        open();
+      } else {
+        msg.textContent = "パスワードが違います。";
+        document.getElementById("gate-pw").select();
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>
